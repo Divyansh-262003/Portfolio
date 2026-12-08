@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS
+   Dark is the default. Light theme overrides the same tokens.
+   ============================================================ */
+:root,
+[data-theme="dark"] {
+  --bg: #07070a;
+  --bg-2: #0c0c11;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --fg: #f2f2f4;
+  --muted: #8b8b97;
+  --faint: #56565f;
+  --accent: #a9b8ff; /* icy light */
+  --accent-2: #e3c7a4; /* champagne metal */
+  --glow: rgba(140, 160, 255, 0.28);
+  --metal: linear-gradient(180deg, #ffffff 0%, #d4d4dc 40%, #8a8a96 100%);
+  --metal-x: linear-gradient(100deg, #8a8a96 0%, #ffffff 30%, #c9c9d2 50%, #ffffff 70%, #8a8a96 100%);
+  --glass: rgba(18, 18, 24, 0.55);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  --grain-opacity: 0.07;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f3f2ee;
+  --bg-2: #eae8e2;
+  --surface: rgba(0, 0, 0, 0.025);
+  --surface-2: rgba(0, 0, 0, 0.05);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --fg: #0d0d10;
+  --muted: #5b5b66;
+  --faint: #9c9ca5;
+  --accent: #3b4fd1;
+  --accent-2: #9a6b3c;
+  --glow: rgba(59, 79, 209, 0.18);
+  --metal: linear-gradient(180deg, #1a1a1f 0%, #4a4a55 60%, #23232a 100%);
+  --metal-x: linear-gradient(100deg, #1a1a1f 0%, #6b6b76 30%, #2a2a31 50%, #6b6b76 70%, #1a1a1f 100%);
+  --glass: rgba(250, 249, 246, 0.6);
+  --shadow: 0 30px 80px -30px rgba(20, 20, 30, 0.25);
+  --grain-opacity: 0.05;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.5s var(--ease-cine), color 0.5s var(--ease-cine);
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor: hide native cursor only when ours is active */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@utility container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+@utility text-metal {
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-shimmer {
+  background: var(--metal-x);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--line);
+}
+
+@utility hairline {
+  border: 1px solid var(--line);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -250% 0;
+  }
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+@keyframes ping-soft {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+@keyframes aurora {
+  0% { transform: translate(-10%, -10%) rotate(0deg) scale(1); }
+  50% { transform: translate(10%, 5%) rotate(180deg) scale(1.15); }
+  100% { transform: translate(-10%, -10%) rotate(360deg) scale(1); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Film grain overlay */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(6) infinite;
+}
+
+/* Syntax highlighting tokens (code editor) */
+.tok-comment { color: #6a6a78; font-style: italic; }
+.tok-keyword { color: #c792ea; }
+.tok-string { color: #c3e88d; }
+.tok-number { color: #f78c6c; }
+.tok-fn { color: #82aaff; }
+.tok-prop { color: #ffcb6b; }
+.tok-punct { color: #89ddff; }
+.tok-heading { color: #f2f2f4; font-weight: 600; }
+.tok-bullet { color: #e3c7a4; }
+[data-theme="light"] .tok-comment { color: #8a8a96; }
+[data-theme="light"] .tok-keyword { color: #7c3aed; }
+[data-theme="light"] .tok-string { color: #2f7d32; }
+[data-theme="light"] .tok-number { color: #c2410c; }
+[data-theme="light"] .tok-fn { color: #1d4ed8; }
+[data-theme="light"] .tok-prop { color: #a16207; }
+[data-theme="light"] .tok-punct { color: #0e7490; }
+[data-theme="light"] .tok-heading { color: #0d0d10; }
+[data-theme="light"] .tok-bullet { color: #9a6b3c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .text-shimmer {
+    animation: none !important;
+  }
+}
